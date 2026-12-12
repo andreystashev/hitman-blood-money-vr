@@ -23,7 +23,7 @@ import winsound
 
 MAX_WIDTH = MAX_HEIGHT = 4096
 MAX_IMAGE = MAX_WIDTH * MAX_HEIGHT * 4
-EYE_SIZE = 67108992  # src/vr_ipc.hpp: alignas(64) EyeFrame, v6
+EYE_SIZE = 67108992  # src/vr/vr_ipc.hpp: alignas(64) EyeFrame, v6
 MAP_SIZE = 128 + 2 * EYE_SIZE
 RECORDING_SIZE = (1920, 1080)
 RECORDING_SIZES = {'1080p': RECORDING_SIZE, '2160p': (3840, 2160)}
@@ -59,7 +59,7 @@ def ipc_layout(address, expected_pid=None):
     layout = IPC_LAYOUTS.get(version)
     if (magic != 0x42564D48 or layout is None or size != layout.map_size or
             (expected_pid is not None and pid != expected_pid)):
-        raise RuntimeError('Unsupported VR IPC layout; check src/vr_ipc.hpp.')
+        raise RuntimeError('Unsupported VR IPC layout; check src/vr/vr_ipc.hpp.')
     return layout
 
 

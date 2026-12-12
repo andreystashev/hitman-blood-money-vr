@@ -2,3 +2,6 @@
 vendor/dxvk-x86/LICENSE -text
 
 source-revision.txt export-subst
+
+# Preserve upstream notice formatting and use consistent line endings in packages.
+licenses/*-LICENSE.txt text eol=lf -whitespace

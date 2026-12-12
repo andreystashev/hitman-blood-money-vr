@@ -49,7 +49,7 @@ This is a pre-release. WGC and several gameplay paths are experimental. Performa
 - Use first-person cameras for more scripted actions and stabilize the elevator hatch climb.
 - Improve OpenXR pair delivery, recenter recovery and audio polling.
 
-See the [Alpha 7 release notes](RELEASE-NOTES-0.1.8.177.md) and updated [controls](CONTROLS.md).
+See the [Alpha 7 release notes](docs/release-notes/RELEASE-NOTES-0.1.8.177.md) and updated [controls](CONTROLS.md).
 
 ## Alpha 6 — 0.1.8.175
 
@@ -81,7 +81,7 @@ Validation: 223 local checks passed. Meta is the primary headset test route for 
 - Use the OpenXR host's headset playback endpoint when its runtime has no audio-device extension. Select Steam Streaming Speakers despite older Oculus/VD per-game preferences, and exclude Steam Streaming Microphone from automatic playback selection. The global Windows audio default is unchanged.
 - Retain the Alpha 3 modifier profile and replacement of all seven mod INIs on every install/reinstall.
 
-See the [Alpha 4 release notes and launch guide](RELEASE-NOTES-0.1.8.173.md). Hardware and mission coverage remains incomplete.
+See the [Alpha 4 release notes and launch guide](docs/release-notes/RELEASE-NOTES-0.1.8.173.md). Hardware and mission coverage remains incomplete.
 
 ## Alpha 3 — 0.1.8.172
 
@@ -94,7 +94,7 @@ See the [Alpha 4 release notes and launch guide](RELEASE-NOTES-0.1.8.173.md). Ha
 - Apply painkillers/adrenaline by selecting with a held grip and closing inventory. A right-held fiber wire accepts its trigger without a second grip. Ordinary unlocked doors offer Open Door while crouching alongside the keyhole action.
 - Revise victim/witness attack recognition. The latest delayed civilian recognition/report-to-guard case still needs dedicated manual mission testing.
 
-Validation: 208 automated Full checks and 69 isolated installer checks passed, including stale/corrupt/missing/UTF-16 INIs, same-version reinstalls and changed-folder updates. The developer checked the prepared release before publication; wider mission and hardware coverage remains incomplete. See the [release notes and modifier guide](RELEASE-NOTES-0.1.8.172.md).
+Validation: 208 automated Full checks and 69 isolated installer checks passed, including stale/corrupt/missing/UTF-16 INIs, same-version reinstalls and changed-folder updates. The developer checked the prepared release before publication; wider mission and hardware coverage remains incomplete. See the [release notes and modifier guide](docs/release-notes/RELEASE-NOTES-0.1.8.172.md).
 
 ## Alpha 2 - 0.1.8.171
 
@@ -161,7 +161,7 @@ First public installer release for the original PC game.
 - Preserved selected-item arguments for hand-context Place/Take, including the admission paper in Flatline.
 - Separate mod installation, executable checks, preserved settings and local diagnostic export.
 
-This is an alpha. See [STATUS.md](STATUS.md) and [INSTALLATION.md](INSTALLATION.md).
+This is an alpha. See [STATUS.md](docs/STATUS.md) and [INSTALLATION.md](INSTALLATION.md).
 
 ## Before the public alpha
 

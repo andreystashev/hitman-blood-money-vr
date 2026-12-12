@@ -80,8 +80,10 @@ foreach ($taskVrName in @('LaunchCamera.exe', 'BloodMoneyCamera.dll', 'MetaVRHos
         throw "Unified package file is missing or empty: $taskVrName"
     }
 }
+if($PackageOnly){Copy-VRLicenseAssets $taskVrRoot $taskVrDist}
+
 $taskVrReadme = Join-Path $taskVrRoot 'installer/README-EN.txt'
-foreach ($taskVrAsset in @('Launch-BloodMoney-VR.cmd','Check-VR.ps1',
+foreach ($taskVrAsset in @('Launch-BloodMoney-VR.cmd','Settings-BloodMoney-VR.cmd','Play-BloodMoney-VR.cmd','Check-VR.ps1',
         'Collect-Diagnostics.cmd','Collect-Diagnostics.ps1','Measure-VRRendering.ps1',
         'Record-VR.ps1','Record-BloodMoney-VR.cmd','scripts/record-vr.py')) {
     Copy-Item -LiteralPath (Join-Path $taskVrRoot $taskVrAsset) -Destination $taskVrDist -Force

@@ -28,7 +28,7 @@ You do not need to add the game to VD or SteamVR. If you want a Steam/SteamVR li
 
 Open **Blood Money VR Settings** from the desktop or Start menu, or run `Settings-BloodMoney-VR.cmd` in the installed folder. Gameplay modifiers are in the game's **Options → VR Modifiers** menu. The desktop **Save & play** button saves connection, renderer and game settings, then launches the game.
 
-Physical crouching, Snap turn, Physical reload and Human shield grab are off by default. Enable them in Modifiers. The default uses button and automatic empty-magazine reloads. For seated play, sit and recenter with F7 or a held right-stick click.
+The Beta 0.1 profile enables physical reload and human shield grab by default. Physical crouching and snap turn are opt-in in Modifiers. For seated play, sit and recenter with F7 or a held right-stick click.
 
 The default game renderer is **Original**. **DXVK**, **D3D9On12** and experimental **Original (WGC)** are selected in Settings independently of the headset connection. Supported D3D9On12 configurations use GPU transfer for gameplay and scopes; incompatible configurations fall back to CPU. Same-update stereo is enabled in this beta. For troubleshooting, set camera.ini → [Rendering] SameFrameStereoProbe=0 for sequential eyes or GPUTransport=0 for CPU transfer. Enable **Snap turn** in **Options → VR Modifiers** if desired; its angle is configured by `hands.ini` → `[Input] SnapTurnDegrees=45` (5–180). Performance recording is disabled by default.
 
@@ -64,6 +64,6 @@ Rerun Setup to change the selected game. Uninstall through Windows Installed App
 
 ## Verify the download
 
-A SHA256 file is provided beside Setup. Compare it with PowerShell's `Get-FileHash -Algorithm SHA256`. The alpha is unsigned; use files from this repository's release page.
+Compare the installer?s SHA-256 from `Get-FileHash -Algorithm SHA256` with `SHA256SUMS.txt` on the release page. The beta installer is unsigned.
 
 See the [Beta 0.1 release notes](https://github.com/andreystashev/hitman-blood-money-vr/releases/tag/v0.1.8.181-beta.1) and [changelog](CHANGELOG.md). The ZIP contains the same installer and English instructions; it is not a portable game installation.

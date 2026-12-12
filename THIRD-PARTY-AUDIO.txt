@@ -1,7 +1,7 @@
 Windows per-application audio routing interface reference
 
 The private Windows audio-policy interface identifiers, method positions and
-endpoint-interface string format used by src/audio_route.cpp were checked
+endpoint-interface string format used by src/audio/audio_route.cpp were checked
 against the EarTrumpet project. No EarTrumpet executable or service is bundled.
 
 Reference sources:

@@ -9,6 +9,8 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
+
+from vr_build.notices import PROJECT_NOTICES, RUNTIME_NOTICES
 import sys
 
 
@@ -40,7 +42,7 @@ REPOSITORY_FILES = (
     ("vendor/MINHOOK-LICENSE", "MINHOOK-LICENSE"),
     ("vendor/oculus/LICENSE.txt", "OCULUS-SDK-LICENSE.txt"),
     ("THIRD-PARTY-AUDIO.txt", "THIRD-PARTY-AUDIO.txt"),
-)
+) + tuple((name, name) for name in PROJECT_NOTICES + RUNTIME_NOTICES)
 MANIFEST_NAME = "payload-manifest.json"
 VERSION_PATTERN = r"[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+"
 

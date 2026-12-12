@@ -36,11 +36,18 @@ $taskManifestDirty=$null
 if((Test-Path -LiteralPath (Join-Path $taskManifestRoot '.git')) -and (Get-Command git -ErrorAction SilentlyContinue)){
     $taskManifestDirty=@(& git -C $taskManifestRoot status --porcelain).Count -ne 0
 }
-$taskManifestLicenses=@('OPENVR-LICENSE','MINHOOK-LICENSE','OPENXR-LICENSE','JSONCPP-LICENSE')
+$taskManifestLicenses=@('LICENSE','OPENVR-LICENSE','MINHOOK-LICENSE','OPENXR-LICENSE','JSONCPP-LICENSE')
 $taskManifestFiles=Get-ChildItem -LiteralPath $taskManifestDist -File |
     Where-Object { $_.Name -ne 'grip-tuning-status.ini' -and
         ($_.Extension -in @('.dll','.exe','.ini','.cmd','.ps1','.py','.txt','.md') -or $_.Name -in $taskManifestLicenses) } | Sort-Object Name |
     ForEach-Object { [ordered]@{file=$_.Name;bytes=$_.Length;sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()} }
+$taskLicenseDirectory=Join-Path $taskManifestDist 'licenses'
+if(Test-Path -LiteralPath $taskLicenseDirectory -PathType Container){
+    $taskManifestFiles=@($taskManifestFiles)+@(Get-ChildItem -LiteralPath $taskLicenseDirectory -File -Filter '*-LICENSE.txt' |
+        Sort-Object Name | ForEach-Object {
+            [ordered]@{file=('licenses/'+$_.Name);bytes=$_.Length;sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()}
+        })
+}
 foreach($taskAudioFolder in @('reload-audio','interaction-audio')){
     $taskAudioDirectory=Join-Path $taskManifestDist $taskAudioFolder
     if(-not(Test-Path -LiteralPath $taskAudioDirectory)){continue}
@@ -70,8 +77,7 @@ if(Test-Path -LiteralPath $taskGPUResearch -PathType Leaf){
     $taskGPUResearchFile=Get-Item -LiteralPath $taskGPUResearch
     $taskManifestFiles=@($taskManifestFiles)+@([ordered]@{file='research/d3d9-on12.dll';bytes=$taskGPUResearchFile.Length;sha256=(Get-FileHash -LiteralPath $taskGPUResearch -Algorithm SHA256).Hash.ToLowerInvariant()})
 }
-$taskManifestSourceFiles=@(Get-ChildItem -LiteralPath (Join-Path $taskManifestRoot 'src'),(Join-Path $taskManifestRoot 'hands/src'),
-    (Join-Path $taskManifestRoot 'interaction/src'),(Join-Path $taskManifestRoot 'reload/src') -File)
+$taskManifestSourceFiles=@(Get-ChildItem -LiteralPath (Join-Path $taskManifestRoot 'src'),(Join-Path $taskManifestRoot 'tests') -File -Recurse)
 $taskManifestSourceFiles+=@(Get-ChildItem -LiteralPath $taskManifestRoot -File -Filter '*.ps1')
 $taskManifestSourceFiles+=@(Get-ChildItem -LiteralPath (Join-Path $taskManifestRoot 'scripts') -File -Recurse |
     Where-Object {$_.Extension -in @('.py','.ps1')})

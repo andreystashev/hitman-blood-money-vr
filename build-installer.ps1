@@ -121,7 +121,7 @@ foreach($taskIni in @('camera.ini','vr.ini','hands.ini','reload.ini','mod.ini','
 }
 
 # These short guards do not rerun the game's Full/native/headset tests.
-& $taskPython (Join-Path $taskInstallerRoot 'scripts/stage-installer_test.py')
+& $taskPython (Join-Path $taskInstallerRoot 'tests/tools/stage-installer_test.py')
 if($LASTEXITCODE){throw 'Installer payload fixture checks failed.'}
 $taskCheck=@{Action='Check';Test=@('installed.launcher-test.x86');BuildTarget=@('installed.launcher');
     OutputDirectory=(Join-Path $taskRelative 'launcher');Jobs=$Jobs;Toolchain=$Toolchain}
@@ -139,8 +139,16 @@ $taskCompilerArguments=@(('/DPayloadDir='+$taskPayload), ('/DModVersion='+$Versi
     ('/DOutputDir='+$taskPublish), ('/DDefaultRenderer='+$DefaultRenderer))
 if($Preview){$taskCompilerArguments+='/DInstallerPreview'}
 $taskCompilerArguments+=(Join-Path $taskInstallerRoot 'installer/BloodMoneyVR.iss')
-& $Compiler @taskCompilerArguments
-if($LASTEXITCODE){throw "Inno Setup compilation failed. Staging kept at $taskPayload"}
+# ISCC writes successful-build warnings to stderr, including when output is redirected.
+$taskCompilerErrorAction=$ErrorActionPreference
+try{
+    $ErrorActionPreference='Continue'
+    & $Compiler @taskCompilerArguments
+    $taskCompilerExit=$LASTEXITCODE
+}finally{
+    $ErrorActionPreference=$taskCompilerErrorAction
+}
+if($taskCompilerExit){throw "Inno Setup compilation failed (exit $taskCompilerExit). Staging kept at $taskPayload"}
 if(-not(Test-Path -LiteralPath $taskResult -PathType Leaf)){throw "Compiler did not produce the installer: $taskResult"}
 $taskHash=(Get-FileHash -LiteralPath $taskResult -Algorithm SHA256).Hash.ToLowerInvariant()
 $taskUtf8=New-Object System.Text.UTF8Encoding($false)

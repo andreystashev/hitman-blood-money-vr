@@ -81,7 +81,7 @@ ANCHORS = (
     ("syringe_vtable", 0x39227C, "a03f6100f0db6f00e0ff6000a08b6000308b6000a08a6000", "vtable"),
 )
 
-# Steam samples use the verified port map in src/steam_address_map.hpp, not
+# Steam samples use the verified port map in src/game/profile/generated/steam_address_map.hpp, not
 # legacy RVAs or a uniform offset. Exact bytes were read from the clean,
 # normally Steam-launched app 6860/build 251797 image captured on 2026-10-21:
 # SHA256 5a98a5de4a934b4a786d6cfec9491125676a35406898109bc28c0f4b1d1278fa.
@@ -123,7 +123,7 @@ STEAM_ANCHORS = (
 
 # Retail 1.0 has a different engine layout from both legacy and Steam. Addresses
 # are independently matched by RTTI slots and normalized instruction operands in
-# src/retail10_address_map.hpp. Exact bytes come from the clean, normally started
+# src/game/profile/generated/retail10_address_map.hpp. Exact bytes come from the clean, normally started
 # child PID 10784 on 2026-10-21 (read-only image capture SHA256
 # d39582154130430c607666502f9e2e60a88fd0009d635bf184704085e2b21314).
 # The protected bootstrap starts a child and exits; inspect that engine child.
@@ -161,7 +161,7 @@ RETAIL10_ANCHORS = (
 )
 
 # Eidos 957 is an ordinary file-mappable PE. Each RVA below is an exact point
-# from src/eidos12_address_map.hpp; bytes were read from that exact SHA256 file
+# from src/game/profile/generated/eidos12_address_map.hpp; bytes were read from that exact SHA256 file
 # on 2026-10-21. The independent source/RTTI audit establishes method identity;
 # this diagnostic samples exact bytes, never applies a uniform code delta.
 EIDOS12_ANCHORS = (

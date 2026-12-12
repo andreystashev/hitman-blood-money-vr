@@ -29,9 +29,8 @@ def source_dependencies(target, root=ROOT, include_cache=None):
     """Include graph for change selection even on a fresh checkout (no cache required)."""
     result, pending = set(), [root / s for s in target.sources]
     if target.verifier:
-        pending += [root / target.verifier, root / target.verifier.replace("verify-native.py", "src/" +
-                    target.verifier.split("/")[0] + "_game.cpp")]
-    includes = tuple((root / p).resolve() for p in target.includes) + (root.resolve(),)
+        pending.extend(root / name for name in (target.verifier, *target.verifier_inputs))
+    includes = tuple((root / p).resolve() for p in target.include_paths)
     # Shared only within one selection: two ABI targets often read the identical
     # include graph. Never persist it across commands, where sources may change.
     include_cache = {} if include_cache is None else include_cache

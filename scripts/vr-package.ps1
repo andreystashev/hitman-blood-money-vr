@@ -27,8 +27,19 @@ function Assert-VRPackageIdle([string]$Directory) {
     }
 }
 
+function Copy-VRLicenseAssets([string]$Root,[string]$Directory) {
+    foreach($taskNotice in @('LICENSE','THIRD-PARTY-NOTICES.md')){
+        Copy-Item -LiteralPath (Join-Path $Root $taskNotice) -Destination $Directory -Force
+    }
+    $taskNoticeDirectory=Join-Path $Directory 'licenses'
+    New-Item -ItemType Directory -Force $taskNoticeDirectory | Out-Null
+    Get-ChildItem -LiteralPath (Join-Path $Root 'licenses') -Filter '*-LICENSE.txt' -File |
+        Copy-Item -Destination $taskNoticeDirectory -Force
+}
+
 function Copy-VRComponentAssets([string]$Root,[string]$Directory,[string[]]$Components) {
     New-Item -ItemType Directory -Force $Directory | Out-Null
+    Copy-VRLicenseAssets $Root $Directory
     $taskFiles=@()
     if('Camera' -in $Components){
         $taskRendererSource=Join-Path $Root 'vendor/dxvk-x86'
@@ -41,8 +52,8 @@ function Copy-VRComponentAssets([string]$Root,[string]$Directory,[string[]]$Comp
             'vendor/openvr_api.dll','vendor/OPENVR-LICENSE',
             'vendor/openxr_loader.dll','vendor/OPENXR-LICENSE','vendor/JSONCPP-LICENSE')
     }
-    if('Hands' -in $Components){$taskFiles+=@('weapon-grips.ini','grip-tuning.ini','Edit-Grip-Tuning.cmd','hands/hands.ini')}
-    if('Reload' -in $Components){$taskFiles+='reload/reload.ini'}
+    if('Hands' -in $Components){$taskFiles+=@('weapon-grips.ini','grip-tuning.ini','Edit-Grip-Tuning.cmd','hands.ini')}
+    if('Reload' -in $Components){$taskFiles+='reload.ini'}
     $taskFiles+=@('vendor/MINHOOK-LICENSE','vendor/oculus/LICENSE.txt','THIRD-PARTY-AUDIO.txt')
     foreach($taskFile in $taskFiles | Select-Object -Unique){
         $taskDestination=Join-Path $Directory ([IO.Path]::GetFileName($taskFile))

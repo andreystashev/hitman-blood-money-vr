@@ -156,8 +156,8 @@ class Runner:
         self.hashes.pop(str(destination), None)
 
     def units(self, target):
-        if any(source in ("src/installed_launcher.cpp", "src/installed_launcher_test.cpp",
-                          "src/launcher_shared_adapter_test.cpp") for source in target.sources):
+        if any(Path(source).name in ("installed_launcher.cpp", "installed_launcher_test.cpp",
+                                     "launcher_shared_adapter_test.cpp") for source in target.sources):
             if not (self.root / "vendor/vr-mod-shared/include/vr_mod_shared/window.hpp").is_file():
                 raise RuntimeError("Vendored launcher headers are missing. Restore the complete source tree.")
         units = []
@@ -168,7 +168,7 @@ class Runner:
         for source, c in sources:
             compiler, identity = self.compiler(target.arch, c)
             flags = ["-O2"] if c else ["-std=c++17", "-O2", *target.flags]
-            includes = ("vendor/minhook/include",) if c else target.includes
+            includes = ("vendor/minhook/include",) if c else target.include_paths
             flags += ["-I" + str(self.root / p) for p in includes] + list(self.extra_flags)
             # Same source/ABI/defines/options => one object shared by DLLs and tests.
             key = signature([str(self.root / source), target.arch, flags, identity])

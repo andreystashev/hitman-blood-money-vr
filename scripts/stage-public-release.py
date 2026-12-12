@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 import zipfile
 
+from vr_build.notices import DEPENDENCY_NOTICES, OPTIONAL_NOTICES, PROJECT_NOTICES, RUNTIME_NOTICES
+
 
 def stage(installer, payload, output, notes=None, channel='beta', english_only=False):
     if channel not in ('alpha', 'beta'):
@@ -29,8 +31,12 @@ def stage(installer, payload, output, notes=None, channel='beta', english_only=F
     files[expected + '.sha256'] = (digest + '  ' + expected + '\n').encode('ascii')
     # English is the maintained player guide. Keep english_only in the API for
     # compatibility with existing build wrappers, including older payloads.
-    for name in ('README-EN.txt',):
+    for name in ('README-EN.txt',) + PROJECT_NOTICES + RUNTIME_NOTICES + DEPENDENCY_NOTICES:
         files[name] = (payload / name).read_bytes()
+    for name in OPTIONAL_NOTICES:
+        notice = payload / name
+        if notice.is_file():
+            files[name] = notice.read_bytes()
     if notes is not None:
         files['RELEASE-NOTES.md'] = Path(notes).read_bytes()
     else:
@@ -47,7 +53,9 @@ def stage(installer, payload, output, notes=None, channel='beta', english_only=F
         raise ValueError('Public ZIP already exists; do not replace a published artifact')
     output.mkdir(parents=True)
     for name, data in files.items():
-        (output / name).write_bytes(data)
+        path = output / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
     with zipfile.ZipFile(archive, 'x', compression=zipfile.ZIP_DEFLATED) as writer:
         for name, data in sorted(files.items()):
             writer.writestr(name, data)
