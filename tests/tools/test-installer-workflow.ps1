@@ -53,7 +53,10 @@ try{
     Copy-Item -LiteralPath (Join-Path $taskWorkflowRoot 'scripts/vr_build/notices.py') -Destination $taskNoticeModule
     $taskWorkflowText=& (Join-Path $taskWorkflowUnicodeRoot 'build-installer.ps1') -PackageDirectory $taskWorkflowUnicodePackage -OutputDirectory $taskWorkflowOutput -Plan
     $taskWorkflowPlan=($taskWorkflowText -join [Environment]::NewLine)|ConvertFrom-Json
-    Assert-Workflow ($taskWorkflowPlan.profile -eq (Join-Path $taskWorkflowUnicodeRoot 'profiles\dev-0.1.8.156')) 'Unicode checkout path survives Python/PowerShell boundary'
+    $taskCanonicalRoot=& python -c 'import json, sys; from pathlib import Path; print(json.dumps(str(Path(sys.argv[1]).resolve())))' $taskWorkflowUnicodeRoot
+    if($LASTEXITCODE){throw 'Cannot resolve the Unicode checkout fixture path.'}
+    $taskExpectedProfile=Join-Path ($taskCanonicalRoot | ConvertFrom-Json) 'profiles\dev-0.1.8.156'
+    Assert-Workflow ($taskWorkflowPlan.profile -eq $taskExpectedProfile) 'Unicode checkout path survives Python/PowerShell boundary'
     Assert-Workflow (-not(Test-Path -LiteralPath $taskWorkflowOutput)) 'copied checkout preview also creates no output'
     Write-Output "Installer workflow fixtures: $taskWorkflowChecks PASS"
 }finally{

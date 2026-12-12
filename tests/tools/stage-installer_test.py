@@ -355,7 +355,7 @@ class InstallerStagingTests(unittest.TestCase):
         self.assertEqual(json.loads(out.getvalue()), {
             "version": "0.1.8.156", "packageVersion": "vr-dev-0.1.8.156-candidate",
             "sourceCommit": "a" * 40,
-            "defaultProfileDirectory": str(self.root / "profiles" / "dev-0.1.8.156"),
+            "defaultProfileDirectory": str(self.root.resolve() / "profiles" / "dev-0.1.8.156"),
         })
         after = {path.relative_to(self.base): (path.read_bytes() if path.is_file() else None)
                  for path in self.base.rglob("*")}
