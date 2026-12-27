@@ -6,6 +6,8 @@ An unofficial VR mod for the original 2006 Windows version of Hitman: Blood Mone
 
 [Download the installer](https://github.com/andreystashev/hitman-blood-money-vr/releases/download/v0.1.8.181-beta.1/BloodMoneyVR-0.1.8.181-Setup.exe) · [Release notes](docs/release-notes/RELEASE-NOTES-0.1.8.181.md) · [Installation](INSTALLATION.md) · [Controls](CONTROLS.md) · [Known issues](docs/STATUS.md)
 
+If you enjoy this mod, you can **[support its development on Boosty](https://boosty.to/andreystashev)**.
+
 ## Get started
 
 Release Setup installs the playable mod. The Git checkout and GitHub source ZIP contain the files used to build it. To run a source build, follow the [development instructions](DEVELOPMENT.md).
